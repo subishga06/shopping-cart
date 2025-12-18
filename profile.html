@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Page</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f7f7;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    .profile-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-container label {
+      display: block;
+      margin-top: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .profile-container input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .profile-container button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background-color: #3399cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .profile-container button:hover {
+      background-color: #2277aa;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>My Profile</h2>
+
+  <div class="profile-container">
+    <label>First Name:</label>
+    <input id="fname" type="text">
+
+    <label>Last Name:</label>
+    <input id="lname" type="text">
+
+    <label>Email:</label>
+    <input id="email" type="email">
+
+    <label>Password:</label>
+    <input id="password" type="password">
+
+    <button id="updateBtn">Update Profile</button>
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #e6f0ff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  background-color: #0052cc;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 { margin: 0; font-size: 24px; }
+header nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+header nav a:hover { text-decoration: underline; }
+
+/* Hero / Banner */
+.hero {
+  text-align: center;
+  background: linear-gradient(90deg, #3399ff, #0052cc);
+  color: white;
+  padding: 50px 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  border: none;
+  background-color: #ff6b6b;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.hero button:hover { background-color: #ff3b3b; }
+
+/* Search + Toggle */
+.shop-top {
+  text-align: center;
+  margin: 20px 0;
+}
+
+#search {
+  padding: 10px;
+  width: 50%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+#toggleButtons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#toggleButtons button {
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  background-color: #fff;
+  color: #0052cc;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#toggleButtons button.active,
+#toggleButtons button:hover {
+  background-color: #0052cc;
+  color: white;
+}
+
+/* Container */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Sidebar */
+#sidebar {
+  width: 220px;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.category-section { margin-bottom: 20px; }
+#sidebar input[type=range] { width: 100%; margin-top: 10px; }
+
+/* Products Grid: compact */
+#products {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+/* Product Card */
+.product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Badge */
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ff6b6b;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Image */
+.product-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Title & Price */
+.product-card b {
+  font-size: 13px;
+  margin: 3px 0;
+}
+.product-price {
+  font-size: 13px;
+  color: #0052cc;
+  font-weight: bold;
+}
+
+/* Rating Stars */
+.product-rating {
+  color: gold;
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+/* Smooth fade-in animation for product cards */
+.product-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.product-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover lift + shadow */
+.product-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Image zoom on hover */
+.product-card img {
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.2);
+}
+
+/* Add to Cart button animation */
+.product-card button {
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.product-card button:hover {
+  transform: scale(1.1);
+  background-color: #ff3b3b;
+}
+
+/* Pagination button animation */
+.pagination button {
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  transform: scale(1.05);
+  background-color: #0052cc;
+  color: white;
+}
+/* Body background */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #3399ff; /* Blue background */
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  background-color: #0052cc;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero / Banner */
+.hero {
+  text-align: center;
+  background: linear-gradient(90deg, #3399ff, #0052cc);
+  color: white;
+  padding: 50px 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+/* Make products container cards stand out on blue */
+#products {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 20px;
+}
+
+.product-card {
+  background-color: #ffffff; /* white card for contrast */
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}

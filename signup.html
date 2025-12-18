@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #cce6ff; /* Light blue background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-container {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 320px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .signup-container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .signup-container h2 {
+      margin-bottom: 25px;
+      color: #0052cc;
+    }
+
+    .signup-container input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .signup-container input:focus {
+      outline: none;
+      border-color: #3399ff;
+      box-shadow: 0 0 5px #3399ff;
+    }
+
+    .signup-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #3399ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .signup-container button:hover {
+      background-color: #2277cc;
+    }
+
+    .signup-container p {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .signup-container p a {
+      color: #0052cc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .signup-container p a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Sign Up</h2>
+    <input type="text" id="firstName" placeholder="First Name" required>
+    <input type="text" id="lastName" placeholder="Last Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+    <button id="signupBtn">Sign Up</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signupBtn").addEventListener("click", function() {
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+
+      console.log("First Name:", firstName);
+      console.log("Last Name:", lastName);
+      console.log("Email:", email);
+
+      if(!firstName || !lastName || !email || !password || !confirmPassword){
+        alert("Please fill all fields");
+        return;
+      }
+
+      if(password !== confirmPassword){
+        alert("Passwords do not match");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      let existingUser = users.find(u => u.email === email);
+      if(existingUser){
+        alert("Email already registered");
+        return;
+      }
+
+      let newUser = {firstName, lastName, email, password};
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Signup successful! Please login.");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>
